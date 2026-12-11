@@ -259,7 +259,7 @@
     "payloads/qr-screen-049-replace-bitmap/qr-screen.s": "27d8b1efb4360e2c8767376b34a0925f86fdd9e20c793cb7154131785ccf77b1",
     "payloads/qr-screen-049-replace-bitmap/resident-code.bin": "287e1ae312964ff279637a72d81d0084595e3df87d6005d2b655b6e39a0ef86c",
     "payloads/qr-screen-049-replace-bitmap/rx-installer.bin": "1fb61d86389e0f1b90d6ad727da9218d21a7a9e1ad32b8aa706d7c55cbf69781",
-    "payloads/qr-screen-049-replace-bitmap/transmit.sc16q11": "e696804ff19d48e3d828f1e578f2f385ff6642f5f1b094012cde786887363566",
+    "payloads/qr-screen-049-replace-bitmap/transmit.sc16q11": "9c4e094a789acf76a924c963ce2156931ca3ea396bca694fadd3e6f44f4a293b",
     "payloads/qr-screen-049-steady/dmr-message.bin": "2d784ebf51a0ef2dedc53f9723a9085c97f106f52b9f7da8c6a5e815cf070611",
     "payloads/qr-screen-049-steady/dmr-records.bin": "28bc9110bde6f5e2b500e2ec92cf9b86915104ea8c98e1d7cfbb0b6089f59280",
     "payloads/qr-screen-049-steady/plan.json": "1fe5032231e365d0c77466b2023f92b325124b0ea2f869ca0f0f8a61d1541367",
