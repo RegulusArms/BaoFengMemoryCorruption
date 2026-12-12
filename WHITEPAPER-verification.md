@@ -5,7 +5,7 @@ emulator. No new over‑the‑air test was performed for this report; physical R
 cited from the repository's recorded hardware results.
 
 **Scope of this document.** This is a verification report produced while reviewing the
-`BaoFengMemoryCorruption` / *Tactical Wisdumb* project. It summarises (1) what the vulnerability is,
+`BaoFengMemoryCorruption` project. It summarises (1) what the vulnerability is,
 (2) how I rebuilt the toolchain and emulated it end‑to‑end, (3) a data‑integrity defect I found and
 corrected (a stale waveform fingerprint for one payload), (4) the evidence that the finding is
 real and reproducible on the actual firmware images rather than an artefact of the test rig, and
