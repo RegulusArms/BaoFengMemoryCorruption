@@ -6,7 +6,7 @@ A radio sitting quietly on a spectrum analyzer is a radio sitting quietly on a s
 
 The target is the **DP570UV stock firmware family**, sold as Baofeng DM-32/DM-32UV and several regional variants. The complete executable suite uses **DM32.01.01.032**. The identified original-hardware stock **DM32.01.01.049** also has physical receive-to-LED, full-screen artwork and QR proofs through DMR reassembly. They use the radio's real receive handlers, scheduler, UI task, CPS transmitter, PTT state machine and flash driver. No debugger write is part of the RF delivery procedure.
 
-This repository is the usable release: source, exact packets, ready-to-send waveforms, stock firmware, offline decoders, screenshots, RF plots and return audio. `README.md` is the whole writeup. [REFERENCE.md](REFERENCE.md) and [the source archive](archive/research-source.tar.gz) retain the deeper archaeology. Start here; the archive is optional.
+This repository is the usable release: source, exact packets, ready-to-send waveforms, stock firmware, offline decoders, screenshots, RF plots and return audio. This file (`WRITEUP.md`) is the whole writeup; see [README.md](README.md) for test-environment setup and third-party firmware testing. [REFERENCE.md](REFERENCE.md) and [the source archive](archive/research-source.tar.gz) retain the deeper archaeology. Start here; the archive is optional.
 
 <!-- GHTOC:START -->
 

@@ -9,7 +9,7 @@ def slug(text):
  text=''.join(c for c in text if c in '_- ' or unicodedata.category(c)[0] in 'LNM')
  return text.replace(' ','-')
 def main():
- path=ROOT/'README.md';doc=path.read_text();assert doc.count(START)==doc.count(END)==1
+ path=ROOT/'WRITEUP.md';doc=path.read_text();assert doc.count(START)==doc.count(END)==1
  before,rest=doc.split(START);_,after=rest.split(END)
  headers=[];fence=False
  for line in (before+after).splitlines():
@@ -30,5 +30,5 @@ def main():
   with contextlib.redirect_stdout(io.StringIO()):ns['generate_toc'](str(p))
   generated=p.read_text();toc=generated[:generated.index(original)].rstrip()
  path.write_text(before+START+'\n\n'+toc+'\n\n'+END+after)
- print('Updated README.md with sk1418/ghtoc 265af200472ccdc4a687702f6d92bf662c7886fc')
+ print('Updated WRITEUP.md with sk1418/ghtoc 265af200472ccdc4a687702f6d92bf662c7886fc')
 if __name__=='__main__':main()

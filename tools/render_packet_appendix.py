@@ -66,10 +66,10 @@ def main():
     linked=CODE.render_linked_agent()
     (ROOT/'proofs/persistent-installer/decoded-transfer/linked-agent-code.txt').write_text(linked)
     (ROOT/'proofs/packet-index.json').write_text(json.dumps({'plans':inventory},indent=2)+'\n')
-    readme=ROOT/'README.md';doc=readme.read_text()
-    if doc.count(START)!=1 or doc.count(END)!=1:raise ValueError('README appendix markers missing')
+    readme=ROOT/'WRITEUP.md';doc=readme.read_text()
+    if doc.count(START)!=1 or doc.count(END)!=1:raise ValueError('WRITEUP appendix markers missing')
     before,rest=doc.split(START);_,after=rest.split(END)
     readme.write_text(before+START+'\n\n'+'\n\n'.join(listings)+'\n\n'+END+after)
-    print('Decoded',len(inventory),'packets;',len(listings),'complete README listings')
+    print('Decoded',len(inventory),'packets;',len(listings),'complete WRITEUP listings')
 
 if __name__=='__main__':main()
