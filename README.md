@@ -204,15 +204,6 @@ python3 demo.py qemu qr-049  --out runs/qr-049-emu
 # led-049, screen, tx, hotmic, flash, flash-probe likewise
 ```
 
-## Scope and limits
-
-This is memory corruption in identified firmware — not a vendor backdoor and not universal. An
-attacker needs RF equipment in range transmitting to a radio that is on and configured to receive.
-Static coverage is broad across the hash-pinned catalog; demonstrated running exploitation is
-asserted only where shown (see the firmware matrix in [WRITEUP.md](WRITEUP.md)). Describe emulator
-results and physical RF results accurately, and update the firmware matrix only from identified
-binary or physical evidence.
-
 ## Offline self-check
 
 Verify the shipped payload sources and waveform hashes without any radio:
