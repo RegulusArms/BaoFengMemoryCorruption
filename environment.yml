@@ -1,0 +1,16 @@
+# Pinned conda environment for the Baofeng Memory Corruption test setup.
+#   conda env create -f environment.yml      # create the "baofeng" env
+#   conda activate baofeng
+#   conda env update -f environment.yml --prune   # update after requirements change
+#
+# Locks the Python version (the project needs 3.11+; 3.14 is the version used in
+# the verification report). Host dependencies come from requirements.txt so there
+# is one source of truth for versions.
+name: baofeng
+channels:
+  - conda-forge
+dependencies:
+  - python=3.14
+  - pip
+  - pip:
+      - -r requirements.txt

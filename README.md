@@ -40,32 +40,81 @@ The quick triage is the right starting point for an unknown or third-party image
 
 ## Requirements
 
-- Python 3.11+ (3.14 used in the verification report)
+- Python 3.11+ (3.14 used in the verification report), in a project venv — **not** conda base
 - `pip install -r requirements.txt`
 - C-SKY binutils for the static checks (built once; see below)
 - A custom C-SKY QEMU for the optional dynamic runs
 
 All commands run from the repository root and work from an arbitrary checkout path. Generated
-output lands under `runs/`.
+output lands under `runs/`. The commands below assume the project venv is active, so `python3`
+means the venv interpreter.
 
 ## Set up the test environment
 
+Pick **one** Python environment — Option A (conda) pins the Python version and installs every
+dependency in one step; Option B (venv) is the plain-Python path — then do the shared steps.
+
+### Option A — conda (recommended)
+
+A dedicated conda env locks the Python version so nothing drifts. Do **not** use conda `base` (it
+is often an old Python and missing packages); create the project env from the pinned
+[`environment.yml`](environment.yml):
+
 ```sh
-# 1. Python environment
+conda env create -f environment.yml      # creates env "baofeng": Python 3.14 + requirements.txt
+conda activate baofeng
+python3 --version                        # expect 3.14.x
+```
+
+Update it after `requirements.txt` changes:
+
+```sh
+conda env update -f environment.yml --prune
+```
+
+### Option B — venv (plain Python)
+
+```sh
+conda deactivate                         # if conda base is active, leave it first
 python3 -m venv .venv && . .venv/bin/activate
+python3 --version                        # expect 3.11+ (3.14 in the report)
 pip install -r requirements.txt
+```
 
-# 2. C-SKY disassembler (required by the firmware checks)
-python3 demo.py setup binutils          # builds dependencies/binutils-build
-#    already have one? export CSKY_BINUTILS=/path/to/binutils-build  instead
+### Shared steps (either environment)
 
-# 3. (optional) custom C-SKY QEMU, only needed for dynamic runs
+```sh
+# C-SKY disassembler (required by the firmware checks)
+python3 demo.py setup binutils           # builds dependencies/binutils-build
+#   already have one? export CSKY_BINUTILS=/path/to/binutils-build  instead
+
+# (optional) custom C-SKY QEMU, only needed for dynamic runs
 pip install ninja
 python3 demo.py setup qemu               # == tools/bootstrap_qemu.sh
 ```
 
 If the QEMU build fails resolving `gdbus-codegen`, configure it with a clean `PATH` so it uses
 the system interpreter (noted in [WHITEPAPER-verification.md](WHITEPAPER-verification.md#2-how-i-emulated-it)).
+
+### Confirm the right interpreter
+
+Whichever option you chose, `python3` must be the project environment — not Anaconda `base`. With
+Anaconda installed, `python3` can silently resolve to `~/anaconda3/bin/python3` (Python 3.9,
+missing `matplotlib`/`qrcode`/`zxing-cpp`), which is below the 3.11 floor and breaks waveform/QR
+builds, plots, `demo.py verify` and the emulation. Check it:
+
+```sh
+python3 -c "import sys; print(sys.executable, sys.version.split()[0])"
+# WRONG:         /home/you/anaconda3/bin/python3 3.9.12
+# RIGHT (conda): /home/you/anaconda3/envs/baofeng/bin/python3 3.14.x
+# RIGHT (venv):  /path/to/BaoFengMemoryCorruption/.venv/bin/python3 3.14.4
+```
+
+If it is wrong: `conda activate baofeng`, or `conda deactivate && source .venv/bin/activate`, or
+stop base auto-activating with `conda config --set auto_activate_base false`. You can always call
+the interpreter explicitly (`.venv/bin/python3 …` or `conda run -n baofeng python3 …`). The static
+`check_firmware.py` works even under conda base (stdlib plus the binutils subprocess only), but
+everything else expects the project environment.
 
 ## Check a firmware image
 
